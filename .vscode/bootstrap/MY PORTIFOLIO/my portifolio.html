@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Bala Harshith Rudrapaka</title>
+    <style>
+        img:hover {
+            transform: scale(1.1);
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0px 0px 20px rgba(0, 150, 255, 0.7);
+        }
+
+        .bar {
+            height: 10px;
+            background: lightgray;
+            margin-bottom: 10px;
+        }
+
+        .html {
+            width: 90%;
+            height: 10px;
+            background: orange;
+            border-radius: 10px;
+        }
+
+        .css {
+            width: 80%;
+            background: blue;
+            border-radius: 10px;
+        }
+
+        .js {
+            width: 20%;
+            background: yellow;
+            border-radius: 10px;
+        }
+
+        /* .p2:hover {
+            transform: scale(1.1);
+            transition: all 0.3s ease;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 2);
+            margin-bottom: 30px;
+            se
+        } */
+        section {
+            width: 215vh;
+        }
+
+        /* From Uiverse.io by Creatlydev */
+        .button {
+            line-height: 1;
+            text-decoration: none;
+            display: inline-flex;
+            border: none;
+            cursor: pointer;
+            align-items: center;
+            gap: 0.75rem;
+            background-color: var(--clr);
+            color: #fff;
+            border-radius: 10rem;
+            font-weight: 900;
+            padding: 0.4rem 1.5rem;
+            padding-left: 20px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: background-color 0.3s;
+
+        }
+
+        .button__icon-wrapper {
+            flex-shrink: 0;
+            width: 25px;
+            height: 25px;
+            position: relative;
+            color: var(--clr);
+            background-color: #fff;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .button:hover {
+            background-color: hsl(0, 88%, 3%);
+        }
+
+        .button:hover .button__icon-wrapper {
+            color: #000;
+        }
+
+        .button__icon-svg--copy {
+            position: absolute;
+            transform: translate(-150%, 150%);
+        }
+
+        .button:hover .button__icon-svg:first-child {
+            transition: transform 0.3s ease-in-out;
+            transform: translate(150%, -150%);
+        }
+
+        .button:hover .button__icon-svg--copy {
+            transition: transform 0.3s ease-in-out 0.1s;
+            transform: translate(0);
+        }
+
+        /* From Uiverse.io by bhaveshxrawat */
+        .card {
+            width: 450px;
+            height: 254px;
+            position: relative;
+            border-radius: 20px;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* animated border */
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 3px;
+            background: linear-gradient(270deg, #00b7ff, #ff30ff, #00b7ff);
+            background-size: 400%;
+            animation: borderMove 6s linear infinite;
+
+            /* magic line */
+            -webkit-mask:
+                linear-gradient(#000 0 0) content-box,
+                linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        @keyframes borderMove {
+            0% {
+                background-position: 0%
+            }
+
+            100% {
+                background-position: 400%
+            }
+        }
+
+        /* .card:hover:before {
+  background-image: linear-gradient(180deg, rgb(81, 255, 0), purple);
+  animation: rotBGimg 3.5s linear infinite;
+} */
+
+
+
+        /* .card:hover:before {
+  background-image: linear-gradient(180deg, rgb(81, 255, 0), purple);
+  animation: rotBGimg 3.5s linear infinite;
+} */
+    </style>
+</head>
+
+<body class="bg-secondary">
+
+
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" style="padding-left: 50px;" href="#">Bala Harshith Rudrapaka</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02"
+                aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-bold" style="padding-right: 10%;">
+                    <!-- <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                    </li> -->
+                    <!-- From Uiverse.io by Creatlydev -->
+
+
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#about">about</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#skills">skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#projects">projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#contact">contact</a>
+                    </li>
+
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <main>
+        <section id="home" style="background-image: url(../bg-img/bg3-pinkblue.jpeg); background-size: cover;">
+            <div class="container" style="padding-left: 50px; padding-right: 20px;">
+                <div class="row">
+
+                    <div class="col-sm-12 col-md-8 ">
+                        <h1 class=" text-white; "
+                            style="padding-top: 150px; padding-bottom: 25px; font-weight: 1000; font-size: 40px; ">
+                            <i>Bala Harshith Rudrapaka</i>
+                        </h1>
+                        <h4 style="padding-bottom: 25px;">Web Developer</h4>
+                        <hr>
+                        <p style="line-height: 45px">
+
+                            Hello, I'm Rudrapaka Bala Harshith.
+
+                            Welcome to my personal portfolio website. I am currently pursuing my BTech at Bonam
+                            Venkata
+                            Chalamayya Engineering College and I have a strong interest in web development and
+                            technology. I enjoy learning new skills and exploring how websites and applications are
+                            built.
+
+                            I have been working on developing my skills in HTML and CSS, and I enjoy creating
+                            simple,
+                            clean, and responsive web pages. Through my projects, I try to improve my design
+                            thinking,
+                            coding ability, and problem-solving skills.
+
+                            I have created several beginner-level projects such as a portfolio template, image
+                            gallery,
+                            login page design, and calculator layout. These projects helped me understand the basics
+                            of
+                            web development and user interface design.
+
+                            Currently, I am learning new technologies such as JavaScript and other tools that will
+                            help
+                            me grow as a developer. My goal is to become a professional Full Stack Developer and
+                            work on
+                            real-world applications that can solve problems and help people.
+
+                            I am always eager to learn, improve my skills, and work on new ideas in the field of web
+                            development.</p>
+                    </div>
+
+
+                    <div class="col-sm-12 col-md-3">
+                        <img src="../bg-img/bg2.jpeg"
+                            style="height: 300px; margin-top: 350px; border-radius: 50%; margin-left: 50px;" alt="">
+                    </div>
+                    <div class="container"
+                        style="background-image: url(../bg-img/bg-goldblue.jpeg); background-size: cover; ">
+
+                    </div>
+
+
+                </div>
+            </div>
+
+        </section>
+
+        <section id="about"
+            style="background-image: url(../bg-img/bg-goldblue.jpeg); background-size: cover; border: 10px;">
+            <div class="container" style="padding-left: 50px;">
+                <div class="row">
+                    <h4 class="section-tittle" style="padding-left: 500px; padding-top: 30px; padding-bottom: 30px;">
+                        About Me</h4>
+                    <hr>
+
+
+                    <div class="col-sm-12 col-md-6">
+                        <p style="line-height: 45px;">I am currently pursuing my BTech in Computer Science at Bonam
+                            Venkata Chalamayya Engineering
+                            College. I have a strong interest in web development and software technologies. I enjoy
+                            learning new programming concepts and applying them in real projects.
+
+                            I started my journey with HTML and CSS and built several small projects such as a login
+                            page and portfolio templates. I am currently improving my technical skills and
+                            planning to learn JavaScript, React, and Python to become a Full Stack Developer.
+
+                            I believe in continuous learning and always look for opportunities to grow and improve my
+                            problem-solving abilities.</p>
+                        <!-- <a href="../MY PORTIFOLIO/RUDRAPAKA BALA HARSHITH RESUME(8).pdf" style="
+            transform: scale(1.1);transition: all 0.3s ease-in-out;box-shadow: 10px 10px 20px rgba(16, 16, 16, 0.7);margin-bottom: 50px;
+            margin-top: 20px;margin-left: 10px; border: 2px;
+        " class="btn btn-primary">
+                            Download Resume -->
+                        <!-- </a> -->
+                        <!-- From Uiverse.io by Creatlydev -->
+                        <!-- <button href="#" class="button" style="--clr: #7808d0">
+                            <a href="../MY PORTIFOLIO/RUDRAPAKA BALA HARSHITH RESUME(8).pdf" style="text-decoration: none;" >
+                                <span style=" font-size: 20px; ">download Resume</span>
+
+                                <span class="button__icon-wrapper">
+
+                                    <svg viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                        class="button__icon-svg" width="10">
+                                        <path
+                                            d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
+                                            fill="currentColor"></path>
+                                    </svg>
+
+                                    <svg viewBox="0 0 14 15" fill="none" width="10" xmlns="http://www.w3.org/2000/svg"
+                                        class="button__icon-svg button__icon-svg--copy">
+                                        <path
+                                            d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
+                                            fill="currentColor"></path>
+                                    </svg>
+                                </span>
+                            </a>
+                        </button> -->
+                        <a href="../MY PORTIFOLIO/RUDRAPAKA BALA HARSHITH RESUME(8).pdf" class="button"
+                            style="--clr:#7808d0; text-decoration:none;">
+
+                            <span class="button__text">Download Resume</span>
+
+                            <span class="button__icon-wrapper">
+
+                                <svg viewBox="0 0 14 15" width="10" class="button__icon-svg">
+                                    <path
+                                        d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
+                                        fill="currentColor"></path>
+                                </svg>
+
+                                <svg viewBox="0 0 14 15" width="10" class="button__icon-svg button__icon-svg--copy">
+                                    <path
+                                        d="M13.376 11.552l-.264-10.44-10.44-.24.024 2.28 6.96-.048L.2 12.56l1.488 1.488 9.432-9.432-.048 6.912 2.304.024z"
+                                        fill="currentColor"></path>
+                                </svg>
+
+                            </span>
+                        </a>
+
+
+                    </div>
+                    <div class="col-sm-12 col-md-6  " style="  padding-left: 80px;">
+                        <!-- From Uiverse.io by bhaveshxrawat -->
+                        <h4 style="padding-top: 0px; padding-bottom: 25px; ">&bull;&nbsp;Highlights</h4>
+                        <div class="card">
+                            <h2>
+                                <p style="line-height: 40px; padding-top: 20px; font-size: 20px;">🎓 BTech CSE Student
+                                </p>
+                                <p style="line-height: 40px; font-size: 20px;">💻 Aspiring Full Stack Developer</p>
+                                <p style="line-height: 40px; font-size: 20px;">📚 Learning JavaScript & React</p>
+                                <p style="line-height: 40px; font-size: 20px; width: 400px; padding-bottom: 20px;">🌐
+                                    Passionate
+                                    About Web Development
+                                </p>
+                            </h2>
+                        </div>
+                        <hr>
+                        <h4 style="padding-top: 0px; padding-bottom: 25px; ">&bull;&nbsp;Journey Box</h4>
+                        <div class="card">
+                            <h2 style="padding-left: 100px; padding-top: 50px;">
+
+                                <p style="line-height: 30px;  font-size: 18px; "><b>2024</b> – Started Learning HTML &
+                                    CSS</p>
+                                <p style="line-height: 30px;  font-size: 18px;"><b>2025</b> – Built Portfolio Website
+                                </p>
+                                <p style="line-height: 30px;   font-size: 18px; width: 525px;  "><b>2026</b> – Planning
+                                    to learn
+                                    JavaScript,
+                                    React, and Python </p>
+                                <p style="font-size: 18px; padding-left: 60px; padding-bottom: 40px;">to become a Full
+                                    Stack
+                                    Developer</p>
+                            </h2>
+                        </div>
+
+                        <!-- <p style="font-size: 18px; padding-left: 60px; padding-bottom: 50px;">Stack Developer</p>
+
+                    <!-- </div> -->
+                     </div>
+                    </div>
+                </div>
+        </section>
+        <section id="skills" style="background-image: url(../bg-img/bg-lightpink.jpeg); background-size:cover; ">
+            <div class="container" style="padding-left: 50px;">
+                <div class="row">
+                    <div class="col-sm-12 col-md-8">
+                        <h4 style="padding-left: 500px; padding-top: 30px; padding-bottom: 30px;">My Skills</h4>
+
+                        <p>HTML</p>
+                        <div class="bar html"></div>
+
+                        <p>CSS</p>
+                        <div class="bar css"></div>
+
+                        <p>JavaScript</p>
+                        <div class="bar js"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="projects">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12 col-md-8">
+                        <h2>Projects</h2>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12 col-md-8">
+                        <h2>Contact</h2>
+                        <p>You can reach me at:</p>
+                        <ul>
+                            <li>Email: rudrapaka.balaharshith@example.com</li>
+                            <li>Phone: +1 (123) 456-7890</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="skills"></section>
+        <section id="projects"></section>
+        <section id="contact"></section>
+
+
+
+
+
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
+        </script>
+
+
+</body>
+
+</html>

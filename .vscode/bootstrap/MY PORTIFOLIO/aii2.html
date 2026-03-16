@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Harshith Portfolio</title>
+
+    <style>
+        /* BODY */
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: black;
+            color: white;
+        }
+
+            {
+            cursor: none;
+        }
+
+        .neon-car-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 140px;
+            height: 60px;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+        }
+
+        .car-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .trail-line {
+            fill: none;
+            stroke: url(#trailGrad);
+            stroke-width: 4;
+            stroke-linecap: round;
+            filter: url(#glow);
+        }
+
+        .trail-line-2 {
+            stroke-width: 3.2;
+            opacity: 0.85;
+        }
+
+        .trail-line-3 {
+            stroke-width: 2.6;
+            opacity: 0.7;
+        }
+
+        .car-outline {
+            fill: none;
+            stroke: url(#carLine);
+            stroke-width: 2.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: url(#glow);
+        }
+
+        .car-inner {
+            fill: none;
+            stroke: #6fd7ff;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            filter: url(#glow);
+            opacity: 0.95;
+        }
+
+        .wheel {
+            fill: none;
+            stroke: #8e63ff;
+            stroke-width: 2.2;
+            filter: url(#glow);
+        }
+
+        .neon-car-cursor.active {
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+
+        .neon-car-cursor.active .car-outline,
+        .neon-car-cursor.active .car-inner,
+        .neon-car-cursor.active .wheel,
+        .neon-car-cursor.active .trail-line {
+            filter: drop-shadow(0 0 6px #5ad1ff) drop-shadow(0 0 14px #ff4fd8);
+        }
+
+        a,
+        button,
+        .btn,
+        .project-card,
+        .skill-card {
+            cursor: none;
+        }
+
+        /* section {
+            position: relative;
+        }
+
+        section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        section * {
+            position: relative;
+            z-index: 2;
+        }
+
+        #home {
+            #engine {
+                background: url("engine-bg.jpg");
+                background-size: cover;
+                background-position: center;
+            }
+
+            #garage {
+                background: url("projects-car.jpg");
+                background-size: cover;
+                background-position: center;
+            }
+
+            background:url("car-home.jpg");
+            background-size:cover;
+            background-position:center;
+        }
+
+        #driver {
+            background: url("garage.jpg");
+            background-size: cover;
+            background-position: center;
+        } */
+        section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        #home {
+            background: url("../MY\ PORTIFOLI") center/cover no-repeat;
+        }
+
+        #driver {
+            background: url("polo-garage.jpg") center/cover no-repeat;
+        }
+
+        #engine {
+            background: url("polo-tech.jpg") center/cover no-repeat;
+        }
+
+        #garage {
+            background: url("polo-racing.jpg") center/cover no-repeat;
+        }
+
+        #pitstop {
+            background: url("polo-contact.jpg") center/cover no-repeat;
+        }
+
+        #home h1,
+        #driver h1,
+        #engine h1,
+        #garage h1,
+        #pitstop h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        #home h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #00ccff;
+        }
+
+        #home p,
+        #driver p,
+        #pitstop p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 28px;
+            background: #00ccff;
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #00ccff;
+        }
+
+        .skills-container,
+        .projects-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .skill-card,
+        .project-card {
+            width: 220px;
+            padding: 25px 20px;
+            background: rgba(17, 17, 17, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            transition: 0.4s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 20px #00ccff;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 0 20px red;
+        }
+
+        .project-card h3 {
+            margin-bottom: 12px;
+            color: #00ccff;
+        }
+
+        .project-card p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        @media(max-width:768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            #home h1,
+            #driver h1,
+            #engine h1,
+            #garage h1,
+            #pitstop h1 {
+                font-size: 34px;
+            }
+
+            #home h2 {
+                font-size: 22px;
+            }
+        }
+
+        .typing-line {
+            font-size: 22px;
+            margin-bottom: 18px;
+            color: #ffffff;
+        }
+
+        #typing-text {
+            color: #00ccff;
+            font-weight: bold;
+        }
+
+        .cursor {
+            display: inline-block;
+            color: #00ccff;
+            font-weight: bold;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        #home {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .home-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            z-index: -2;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        /* INTRO VIDEO */
+
+        #intro-video {
+            position: fixed;
+            width: 100%;
+            height: 900vh;
+            background: black;
+
+            z-index: 999;
+        }
+
+        #car-video {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+        }
+
+        /* MAIN PORTFOLIO */
+
+        #main-content {
+            display: none;
+        }
+
+        /* NAVBAR */
+
+        /* .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background: #111;
+            position: fixed;
+            width: 100%;
+        }
+
+        .navbar ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        } */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 1250px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 32px;
+            background: rgba(10, 10, 10, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-main {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #ffffff;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #00ccff;
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            position: relative;
+            text-decoration: none;
+            color: #f5f5f5;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: 0.3s;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: #00ccff;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00ccff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* SECTIONS */
+
+        section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- INTRO VIDEO -->
+
+    <div id="intro-video">
+
+        <video id="car-video" autoplay muted>
+
+            <source src="../MY PORTIFOLIO/intro video.mp4" type="video/mp4">
+
+        </video>
+
+    </div>
+
+
+    <!-- MAIN PORTFOLIO -->
+
+    <div id="main-content">
+
+        <!-- <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" style="padding-left: 50px;" href="#">Bala Harshith Rudrapaka</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-bold" style="padding-right: 10%;">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                        </li>
+                        
+
+
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#about">about</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#skills">skills</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#projects">projects</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#contact">contact</a>
+                        </li>
+
+
+                    </ul>
+
+                </div>
+            </div>
+            
+        </nav> -->
+        <nav class="navbar">
+            <div class="nav-logo">
+                <span class="logo-main">Polo GT</span>
+                <span class="logo-sub">Garage</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#driver">Driver</a></li>
+                <li><a href="#engine">Engine</a></li>
+                <li><a href="#garage">Garage</a></li>
+                <li><a href="#pitstop">Pit Stop</a></li>
+            </ul>
+        </nav>
+
+        <section id="home">
+
+            <video autoplay muted loop class="home-video">
+                <source src="../MY PORTIFOLIO/gt-main.mp4" type="video/mp4">
+            </video>
+
+            <div class="overlay"></div>
+
+            <div class="content">
+                <h1>Welcome to My Garage</h1>
+                <h2>Bala Harshith Rudrapaka</h2>
+
+                <p class="typing-line">
+                    I am a <span id="typing-text"></span><span class="cursor">|</span>
+                </p>
+
+                <a href="#garage" class="btn"
+                    style="margin-top: 150px; padding-left: 80px; padding-right: 80px;">Explore My Garage</a>
+            </div>
+
+        </section>
+
+        <section id="driver">
+            <div class="overlay"></div>
+            <div class="content">
+                <h1>Driver Profile</h1>
+                <p>I am a BTech CSE student passionate about web development and creative user interfaces.</p>
+                <p>I enjoy building responsive websites and learning modern frontend and backend technologies.</p>
+            </div>
+        </section>
+
+        <section id="engine">
+            <div class="overlay"></div>
+            <div class="content">
+                <h1>Tech Engine</h1>
+
+                <div class="skills-container">
+                    <div class="skill-card">HTML</div>
+                    <div class="skill-card">CSS</div>
+                    <div class="skill-card">Bootstrap</div>
+                    <div class="skill-card">JavaScript</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="garage">
+            <div class="overlay"></div>
+            <div class="content">
+                <h1>My Garage</h1>
+
+                <div class="projects-container">
+                    <div class="project-card">
+                        <h3>Portfolio Website</h3>
+                        <p>A personal portfolio built using HTML, CSS and JavaScript.</p>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Login Page</h3>
+                        <p>A modern login page design with a clean layout.</p>
+                    </div>
+
+                    <div class="project-card">
+                        <h3>Calculator App</h3>
+                        <p>A simple and responsive calculator for basic operations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pitstop">
+            <div class="overlay"></div>
+            <div class="content">
+                <h1>Pit Stop</h1>
+                <p>Email: harshithrudrapaka06@gmail.com</p>
+                <p>Phone: 7093287666</p>
+            </div>
+        </section>
+        <div class="neon-car-cursor">
+            <svg viewBox="0 0 220 80" class="car-svg" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="trailGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#ff4fd8" stop-opacity="0" />
+                        <stop offset="45%" stop-color="#ff4fd8" stop-opacity="0.55" />
+                        <stop offset="75%" stop-color="#5ad1ff" stop-opacity="0.9" />
+                        <stop offset="100%" stop-color="#5ad1ff" stop-opacity="0" />
+                    </linearGradient>
+
+                    <linearGradient id="carLine" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#7b5cff" />
+                        <stop offset="50%" stop-color="#5ad1ff" />
+                        <stop offset="100%" stop-color="#ff4fd8" />
+                    </linearGradient>
+
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="2.4" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- trails -->
+                <path d="M0 36 C22 34, 45 33, 76 34" class="trail-line" />
+                <path d="M0 44 C26 42, 58 41, 88 42" class="trail-line trail-line-2" />
+                <path d="M0 51 C30 49, 65 49, 98 50" class="trail-line trail-line-3" />
+
+                <!-- car outline -->
+                <path d="M78 48
+         C92 47, 104 42, 112 34
+         C120 26, 134 20, 152 22
+         C166 24, 180 30, 193 38
+         C200 42, 205 46, 210 49
+         M90 49
+         C97 56, 112 58, 126 58
+         C148 58, 168 56, 192 51" class="car-outline" />
+
+                <!-- inner flow line -->
+                <path d="M97 45
+         C110 41, 122 35, 132 29
+         C141 24, 154 24, 169 30
+         C177 33, 186 39, 196 45" class="car-inner" />
+
+                <!-- wheels -->
+                <circle cx="104" cy="54" r="9" class="wheel" />
+                <circle cx="182" cy="54" r="9" class="wheel" />
+            </svg>
+        </div>
+
+
+
+        <script>
+
+            let video = document.getElementById("car-video");
+
+            video.onended = function () {
+                document.getElementById("intro-video").style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+            };
+
+            const words = [
+                "Future Full Stack Developer",
+                "Frontend Developer",
+                "Creative Web Designer"
+            ];
+
+            let wordIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function typeEffect() {
+                const typingText = document.getElementById("typing-text");
+                const currentWord = words[wordIndex];
+
+                if (!isDeleting) {
+                    typingText.textContent = currentWord.substring(0, charIndex + 1);
+                    charIndex++;
+
+                    if (charIndex === currentWord.length) {
+                        isDeleting = true;
+                        setTimeout(typeEffect, 1200);
+                        return;
+                    }
+                } else {
+                    typingText.textContent = currentWord.substring(0, charIndex - 1);
+                    charIndex--;
+
+                    if (charIndex === 0) {
+                        isDeleting = false;
+                        wordIndex = (wordIndex + 1) % words.length;
+                    }
+                }
+
+                setTimeout(typeEffect, isDeleting ? 60 : 100);
+            }
+
+            window.addEventListener("load", function () {
+                typeEffect();
+            });
+            const neonCarCursor = document.querySelector(".neon-car-cursor");
+
+            let mouseX = 0;
+            let mouseY = 0;
+            let currentX = 0;
+            let currentY = 0;
+
+            document.addEventListener("mousemove", (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            function animateNeonCursor() {
+                currentX += (mouseX - currentX) * 0.18;
+                currentY += (mouseY - currentY) * 0.18;
+
+                neonCarCursor.style.left = currentX + "px";
+                neonCarCursor.style.top = currentY + "px";
+
+                requestAnimationFrame(animateNeonCursor);
+            }
+
+            animateNeonCursor();
+
+            const hoverTargets = document.querySelectorAll("a, button, .btn, .project-card, .skill-card");
+
+            hoverTargets.forEach((item) => {
+                item.addEventListener("mouseenter", () => {
+                    neonCarCursor.classList.add("active");
+                });
+
+                item.addEventListener("mouseleave", () => {
+                    neonCarCursor.classList.remove("active");
+                });
+            });
+
+        </script>
+
+</body>
+
+</html>

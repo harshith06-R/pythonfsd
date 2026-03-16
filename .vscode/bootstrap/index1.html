@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Hello, world!</title>
+    <style>
+        section {
+            height: 100vh;
+        }
+
+        h1 {
+            margin: 100px;
+        }
+
+        body {
+            background-image: url(./bg-img/315837.jpg);
+            color: white;
+            background-size: cover;
+        }
+
+        #skills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            color: black;
+
+        }
+
+        .skill {
+            border-radius: 50%;
+            background-color: lightgoldenrodyellow;
+            height: 100px;
+            width: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .skill:hover {
+            background-color: lightblue;
+            color: black;
+            font-weight: 900;   
+            transform: scale(1.2);
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="bg-secondary">
+    <nav class="navbar navbar-expand-lg navbar-light bg-info fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">HARSHITH</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02"
+                aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">about</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">projects</a>
+                    </li>
+                   
+                </ul>
+                
+            </div>
+        </div>
+    </nav>
+
+
+
+    <header>
+        <h1 class="text-center text-white  ">
+            <i>Portfolio</i>
+        </h1>
+    </header>
+    <main>
+        <section id="home">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12 col-md-4">
+                        <img src="./blue-circle-with-white-user_78370-4707.avif" alt="portfolio image"
+                            class="img-fluid rounded" style="width: 400px; height: 400px; margin-left: 00px;">
+                    </div>
+                    <div class="col-sm-12 col-md-3">
+                        <h3 style="font-size: 50px;">Welcome to My Portfolio</h3>
+                        <p style="height: 200px; font-size: 20px;">Lorem, ipsum dolor sit amet consectetur adipisicing
+                            elit. In doloremque rem aut necessitatibus non fugiat quidem consectetur amet quis corporis?
+                            In, sit fuga rerum blanditiis debitis cum autem! Alias, neque?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h3 style="text-align: center;">About</h3>
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12 col-md-6">
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam auctor, nisl eget ultricies
+                            aliquet, nunc nisl aliquam nisl, eget ultricies nisl nunc eget nisl.</p>
+                    </div>
+                    <div class="col-sm-12 col-md-6">
+                        <img src="./blue-circle-with-white-user_78370-4707.avif" alt="about image"
+                            class="img-fluid rounded" style="width: 100%; height: 100%;">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="skills">
+            <section id="skills">
+                <div class="skill">html</div>
+                <div class="skill">css</div>
+                <div class="skill">javascript</div>
+                <div class="skill">python</div>
+                <div class="skill">bootstrap</div>
+                <div class="skill">flask</div>
+                <div class="skill">Django</div>
+                <div class="skill">Mangodb</div>
+                <div class="skill">sql</div>
+            </section>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-6 col-md-3">
+                        <div class="card" style="width: 18rem;">
+                            <img src="..." class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the
+                                    bulk of the card's content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="card" style="width: 18rem;">
+                            <img src="..." class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the
+                                    bulk of the card's content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card" style="width: 18rem;">
+                            <img src="..." class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the
+                                    bulk of the card's content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="card" style="width: 18rem;">
+                            <img src="..." class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">Card title</h5>
+                                <p class="card-text">Some quick example text to build on the card title and make up the
+                                    bulk of the card's content.</p>
+                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </section>
+        <section id="contact">
+            <form>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Email address</label>
+                    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                    <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputPassword1" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="exampleInputPassword1">
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="bg-secondary text-center  ">
+<h4 style="padding: 10px;">&copy; All Rights Reserved</h4>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+
+</body>
+
+</html>

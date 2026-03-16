@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="joinForm">
+        <label>
+            Name (must fill!):
+        </label>
+        <input type="text" id="nameInput" required minlength="3"><br><br>
+        <label>Email (must look as a Email):</label>
+        <input type="email" id="emailInput" required ><br><br>
+        <label >Age (must be in numbers)</label>
+        <input type="number" id="numberInput" required><br><br>
+        
+        <button type="submit">Join!</button> 
+    </form>
+    <div id="output"></div>
+    <script>
+        document.getElementById("joinForm").addEventListener("submit" ,function(e){
+            e.preventDefault();
+            const Name = document.getElementById("nameInput").value;
+            const Email = document.getElementById("emailInput").value;
+            const Age = document.getElementById("numberInput").value;
+            document.getElementById("output").innerHTML = `
+            Name:${Name} Email:${Email} Age:${Age}`
+        })
+    </script>
+</body>
+</html>

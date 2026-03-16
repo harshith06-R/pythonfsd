@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Harshith | Polo GT Garage</title>
+
+    <style>
+        /* BODY */
+
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: black;
+            color: white;
+        }
+
+        /* LOADER */
+
+        #loader {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        /* SPEEDOMETER */
+
+        .speedometer {
+            width: 250px;
+            height: 250px;
+            border: 8px solid #444;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .needle {
+            width: 4px;
+            height: 100px;
+            background: red;
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            transform: rotate(-90deg);
+        }
+
+        .center-circle {
+            width: 15px;
+            height: 15px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .speed-text {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        /* INTRO VIDEO */
+
+        #intro-video {
+            display: none;
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: black;
+        }
+
+        #car-video {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+        }
+
+        /* MAIN CONTENT */
+
+        #main-content {
+            display: none;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background: #111;
+            position: fixed;
+            width: 100%;
+        }
+
+        .navbar ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* SECTIONS */
+
+        section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* SKILLS */
+
+        .skills {
+            display: flex;
+            gap: 20px;
+        }
+
+        .skill {
+            padding: 20px;
+            background: #111;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            box-shadow: 0 0 20px #00ccff;
+            transform: scale(1.1);
+        }
+
+        /* PROJECTS */
+
+        .projects {
+            display: flex;
+            gap: 20px;
+        }
+
+        .project {
+            padding: 20px;
+            background: #111;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px red;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SPEEDOMETER LOADER -->
+
+    <div id="loader">
+
+        <div class="speedometer">
+
+            <div class="needle" id="needle"></div>
+
+            <div class="center-circle"></div>
+
+        </div>
+
+        <p class="speed-text">Starting Engine...</p>
+
+    </div>
+
+
+    <!-- CAR INTRO VIDEO -->
+
+    <div id="intro-video">
+
+        <video id="car-video" muted>
+
+            <source src="../MY PORTIFOLIO/car animation.mp4" type="video/mp4">
+
+        </video>
+
+    </div>
+
+
+    <!-- MAIN PORTFOLIO -->
+
+    <div id="main-content">
+
+        <nav class="navbar">
+
+            <h2>🏎 Harshith Garage</h2>
+
+            <ul>
+
+                <li><a href="#home">Home</a></li>
+                <li><a href="#driver">Driver</a></li>
+                <li><a href="#engine">Engine</a></li>
+                <li><a href="#garage">Garage</a></li>
+                <li><a href="#pitstop">Pit Stop</a></li>
+
+            </ul>
+
+        </nav>
+
+
+        <section id="home">
+
+            <h1>Welcome to My Garage</h1>
+
+            <h2>I am a Full Stack Developer</h2>
+
+        </section>
+
+
+        <section id="driver">
+
+            <h1>Driver Profile</h1>
+
+            <p>Bala Harshith Rudrapaka</p>
+
+        </section>
+
+
+        <section id="engine">
+
+            <h1>My Tech Engine</h1>
+
+            <div class="skills">
+
+                <div class="skill">HTML</div>
+                <div class="skill">CSS</div>
+                <div class="skill">JavaScript</div>
+                <div class="skill">React</div>
+
+            </div>
+
+        </section>
+
+
+        <section id="garage">
+
+            <h1>My Garage</h1>
+
+            <div class="projects">
+
+                <div class="project">Portfolio Website</div>
+                <div class="project">Login Page</div>
+                <div class="project">Calculator App</div>
+
+            </div>
+
+        </section>
+
+
+        <section id="pitstop">
+
+            <h1>Pit Stop</h1>
+
+            <p>Email: harshithrudrapaka06@gmail.com</p>
+
+        </section>
+        <script src="aii1.js"></script>
+    </div>
+</body>
+
+</html>

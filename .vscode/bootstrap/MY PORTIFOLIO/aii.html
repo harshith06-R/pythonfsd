@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>Harshith</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+
+        /* LOADER SCREEN */
+        #loader {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            ;
+        }
+
+        #intro-video {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        #car-video {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+        }
+
+        #intro-video1 {
+            position: fixed;
+            width: 100%;
+            height: 100vh;
+            background: black;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        #car-video1 {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+        }
+
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background: #111;
+            position: fixed;
+            width: 100%;
+        }
+
+        .navbar ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* sections */
+
+        section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* skills */
+
+        .skills {
+            display: flex;
+            gap: 20px;
+        }
+
+        .skill {
+            padding: 20px;
+            background: #111;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            box-shadow: 0 0 20px #00ccff;
+            transform: scale(1.1);
+        }
+
+        /* projects */
+
+        .projects {
+            display: flex;
+            gap: 20px;
+        }
+
+        .project {
+            padding: 20px;
+            background: #111;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .project:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px red;
+        }
+
+        /* Uiverse loader size */
+        .loader {
+            width: 400px;
+        }
+
+        /* hide portfolio first */
+        #main-content {
+            display: none;
+        }
+
+        /* VIDEO BACKGROUND */
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        /* ---------- UIVERSE CSS ---------- */
+
+        .trace-bg {
+            stroke: #333;
+            stroke-width: 1.8;
+            fill: none;
+        }
+
+        .trace-flow {
+            stroke-width: 1.8;
+            fill: none;
+            stroke-dasharray: 40 400;
+            stroke-dashoffset: 438;
+            filter: drop-shadow(0 0 6px currentColor);
+            animation: flow 2s cubic-bezier(0.5, 0, 0.9, 1) infinite;
+        }
+
+        .yellow {
+            stroke: #ffea00;
+            color: #ffea00;
+        }
+
+        .blue {
+            stroke: #00ccff;
+            color: #00ccff;
+        }
+
+        .green {
+            stroke: #00ff15;
+            color: #00ff15;
+        }
+
+        .purple {
+            stroke: #9900ff;
+            color: #9900ff;
+        }
+
+        .red {
+            stroke: #ff3300;
+            color: #ff3300;
+        }
+
+        @keyframes flow {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .chip-body {
+            rx: 20;
+            ry: 20;
+        }
+
+        /* Text uvnitř čipu */
+        .chip-text {
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Piny */
+        .chip-pin {
+            stroke: #444;
+            stroke-width: 0.5;
+            filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6));
+        }
+
+        section {
+            position: relative;
+        }
+
+        section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        section * {
+            position: relative;
+            z-index: 2;
+        }
+
+        #home {
+            #engine {
+                background: url("engine-bg.jpg");
+                background-size: cover;
+                background-position: center;
+            }
+
+            #garage {
+                background: url("projects-car.jpg");
+                background-size: cover;
+                background-position: center;
+            }
+
+            background:url("car-home.jpg");
+            background-size:cover;
+            background-position:center;
+        }
+
+        #driver {
+            background: url("garage.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- LOADER -->
+
+    <body>
+
+        
+        <div id="loader">
+            <div class="loader">
+                <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="chipGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#2d2d2d"></stop>
+                            <stop offset="100%" stop-color="#0f0f0f"></stop>
+                        </linearGradient>
+
+                        <linearGradient id="textGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#eeeeee"></stop>
+                            <stop offset="100%" stop-color="#888888"></stop>
+                        </linearGradient>
+
+                        <linearGradient id="pinGradient" x1="1" y1="0" x2="0" y2="0">
+                            <stop offset="0%" stop-color="#bbbbbb"></stop>
+                            <stop offset="50%" stop-color="#888888"></stop>
+                            <stop offset="100%" stop-color="#555555"></stop>
+                        </linearGradient>
+                    </defs>
+
+                    <g id="traces">
+                        <path d="M100 100 H200 V210 H326" class="trace-bg"></path>
+                        <path d="M100 100 H200 V210 H326" class="trace-flow purple"></path>
+
+                        <path d="M80 180 H180 V230 H326" class="trace-bg"></path>
+                        <path d="M80 180 H180 V230 H326" class="trace-flow blue"></path>
+
+                        <path d="M60 260 H150 V250 H326" class="trace-bg"></path>
+                        <path d="M60 260 H150 V250 H326" class="trace-flow yellow"></path>
+
+                        <path d="M100 350 H200 V270 H326" class="trace-bg"></path>
+                        <path d="M100 350 H200 V270 H326" class="trace-flow green"></path>
+
+                        <path d="M700 90 H560 V210 H474" class="trace-bg"></path>
+                        <path d="M700 90 H560 V210 H474" class="trace-flow blue"></path>
+
+                        <path d="M740 160 H580 V230 H474" class="trace-bg"></path>
+                        <path d="M740 160 H580 V230 H474" class="trace-flow green"></path>
+
+                        <path d="M720 250 H590 V250 H474" class="trace-bg"></path>
+                        <path d="M720 250 H590 V250 H474" class="trace-flow red"></path>
+
+                        <path d="M680 340 H570 V270 H474" class="trace-bg"></path>
+                        <path d="M680 340 H570 V270 H474" class="trace-flow yellow"></path>
+                    </g>
+
+                    <rect x="330" y="190" width="140" height="100" rx="20" ry="20" fill="url(#chipGradient)"
+                        stroke="#222" stroke-width="3" filter="drop-shadow(0 0 6px rgba(0,0,0,0.8))"></rect>
+
+                    <g>
+                        <rect x="322" y="205" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+                        <rect x="322" y="225" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+                        <rect x="322" y="245" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+                        <rect x="322" y="265" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+                    </g>
+
+                    <g>
+                        <rect x="470" y="205" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+                        <rect x="470" y="225" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+                        <rect x="470" y="245" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+                        <rect x="470" y="265" width="8" height="10" fill="url(#pinGradient)" rx="2"></rect>
+                    </g>
+
+                    <text x="400" y="240" font-family="Arial, sans-serif" font-size="22" fill="url(#textGradient)"
+                        text-anchor="middle" alignment-baseline="middle">
+                        Loading
+                    </text>
+
+                    <circle cx="100" cy="100" r="5" fill="black"></circle>
+                    <circle cx="80" cy="180" r="5" fill="black"></circle>
+                    <circle cx="60" cy="260" r="5" fill="black"></circle>
+                    <circle cx="100" cy="350" r="5" fill="black"></circle>
+
+                    <circle cx="700" cy="90" r="5" fill="black"></circle>
+                    <circle cx="740" cy="160" r="5" fill="black"></circle>
+                    <circle cx="720" cy="250" r="5" fill="black"></circle>
+                    <circle cx="680" cy="340" r="5" fill="black"></circle>
+                </svg>
+
+                <!-- Uiverse Loader Animation
+                mee SVG loader code ikkada paste cheyyi  -->
+
+            </div>
+        </div>
+
+
+        <!-- 2️⃣ CAR INTRO VIDEO -->
+
+
+
+
+
+
+        <div id="intro-video">
+
+
+            <video id="car-video" autoplay muted>
+                <source src="../MY PORTIFOLIO/WhatsApp Video 2026-03-14 at 10.36.28 AM.mp4" type="video/mp4">
+
+            </video>
+
+        </div>
+        <div id="intro-video1">
+            <video id="car-video1">
+                <source src="../MY PORTIFOLIO/car animation.mp4" type="video/mp4">
+            </video>
+        </div>
+
+
+        <!-- 3️⃣ MAIN PORTFOLIO -->
+        <div id="main-content">
+
+            <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+                <div class="container-fluid">
+                    <a class="navbar-brand fw-bold" style="padding-left: 50px;" href="#">Bala Harshith Rudrapaka</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 fw-bold" style="padding-right: 10%;">
+                            <!-- <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                    </li> -->
+                            <!-- From Uiverse.io by Creatlydev -->
+
+
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#about">about</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#skills">skills</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#projects">projects</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#contact">contact</a>
+                            </li>
+
+
+                        </ul>
+
+                    </div>
+                </div>
+                <!-- mee navbar code -->
+            </nav>
+
+            <section id="home">
+
+                <h1>Welcome to My Garage</h1>
+
+                <h2>I am <span id="typing"></span></h2>
+
+            </section>
+
+
+            <!-- DRIVER PROFILE -->
+            <section id="driver">
+
+                <h1>Driver Profile</h1>
+
+                <div class="card">
+                    <p>Name : Bala Harshith Rudrapaka</p>
+                    <p>Role : Full Stack Developer</p>
+                    <p>Fuel : Passion for Coding</p>
+                    <p>Location : Andhra Pradesh</p>
+                </div>
+
+            </section>
+
+
+            <!-- SKILLS -->
+            <section id="engine">
+
+                <h1>My Tech Engine</h1>
+
+                <div class="skills">
+
+                    <div class="skill">HTML Engine</div>
+                    <div class="skill">CSS Body</div>
+                    <div class="skill">JavaScript Turbo</div>
+                    <div class="skill">React Performance</div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROJECTS -->
+            <section id="garage">
+
+                <h1>My Garage</h1>
+
+                <div class="projects">
+
+                    <div class="project">🚗 Portfolio Website</div>
+                    <div class="project">🚗 Login Page</div>
+                    <div class="project">🚗 Calculator App</div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CONTACT -->
+            <section id="pitstop">
+
+                <h1>Pit Stop</h1>
+
+                <p>Email : harshithrudrapaka06@gmail.com</p>
+                <p>Phone : 7093287666</p>
+
+            </section>
+
+            <script src="aii.js"></script>
+
+    </body>
+
+</html>

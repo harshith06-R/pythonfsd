@@ -1,0 +1,55 @@
+#box
+{text-align: center;
+text-transform: capitalize;
+height: 20vh;
+color: blueviolet;
+font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+font-size: 90px;
+}
+*
+{
+    font-family: 'Times New Roman', Times, serif;
+}
+#outer
+{
+    font-size: 25px;
+    height: 20vh;
+    border: 2px solid rebeccapurple;
+    padding:80px 30px 0px 30px;
+    text-align: center;
+    margin: 20px;
+}
+#inner
+{
+    font-size: 20px;
+    height: 20vh;
+    border: 2px solid rebeccapurple;
+    padding:50px 30px 0px 80px;
+    text-align: center;
+    margin: 20px;
+    position: fixed;
+    top: 0%;
+    right: 10%;
+    background-color: aqua;
+}
+.container
+{
+    height: 100px;
+    width: 100px;
+    border: 2px solid rebeccapurple;
+    padding:80px 30px 0px 30px;
+    text-align: center;
+    margin: 0px 0px 30px 700px;
+   position: relative;
+    font-size: 20px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    background-color: rgba(0,0,50, 0.4);
+    border-radius: 20px;
+   display: block;
+   color: rgba(0,0,255, 0.4);
+   background-size: cover;
+background-image: url(./Screenshot\ 2026-03-05\ 122209.png);
+
+
+}
+    
